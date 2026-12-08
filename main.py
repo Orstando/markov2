@@ -175,7 +175,7 @@ async def channelsGroup(ctx: commands.Context):
     description="Add a channel to the bot's watchlist.",
 )
 async def channelsAdd(ctx: commands.Context, channel: discord.abc.GuildChannel):
-    if channel.id in jsondata["guilds"][str(ctx.guild.id)]["watchedchannels"]:
+    if channel.id not in jsondata["guilds"][str(ctx.guild.id)]["watchedchannels"]:
         jsondata["guilds"][str(ctx.guild.id)]["watchedchannels"].append(channel.id)
         writeJson()
 
