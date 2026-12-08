@@ -133,7 +133,7 @@ async def on_message(message):
     
         probability = jsondata["guilds"][str(message.guild.id)]["probability"]
         if random.random() * 100 <= probability:
-            await message.channel.send(content=createMessage(ORDER, guild=message.guild.id)[0])
+            await message.channel.send(content=createMessage(ORDER, guildid=message.guild.id)[0])
     
     await bot.process_commands(message)
 
